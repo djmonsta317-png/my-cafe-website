@@ -528,36 +528,39 @@
 
     dateInput.min = localToday;
 
-    // 訂位表單
-    document.getElementById("bookingForm").addEventListener("submit", function(e) {
-      e.preventDefault();
+  
+// SUNLIGHT Gmail 線上訂位功能
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+  e.preventDefault();
 
-      // 請將這個地址改成咖啡廳真正的收件信箱
-      const cafeEmail = "djmonsta317@gmail.com";
+  // 改成你自己的 Gmail
+  const cafeEmail = "djmonsta317@gmail.com";
 
-      const form = new FormData(this);
+  const form = new FormData(this);
 
-      const subject = "SUNLIGHT 咖啡廳訂位申請";
+  const subject = "SUNLIGHT 咖啡廳訂位申請";
 
-      const body = [
-        "SUNLIGHT 日光咖啡－訂位申請",
-        "",
-        "姓名：" + form.get("name"),
-        "電話：" + form.get("phone"),
-        "日期：" + form.get("date"),
-        "時間：" + form.get("time"),
-        "人數：" + form.get("people"),
-        "電子郵件：" + (form.get("email") || "未提供"),
-        "其他需求：" + (form.get("message") || "無")
-      ].join("\n");
+  const body = [
+    "SUNLIGHT 日光咖啡－訂位申請",
+    "",
+    "姓名：" + form.get("name"),
+    "電話：" + form.get("phone"),
+    "日期：" + form.get("date"),
+    "時間：" + form.get("time"),
+    "人數：" + form.get("people"),
+    "電子郵件：" + (form.get("email") || "未提供"),
+    "其他需求：" + (form.get("message") || "無")
+  ].join("\n");
 
-      const mailto =
-        "mailto:" + cafeEmail +
-        "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(body);
+  const gmailURL =
+    "https://mail.google.com/mail/?view=cm&fs=1" +
+    "&to=" + encodeURIComponent(cafeEmail) +
+    "&su=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
 
-      window.location.href = mailto;
-    });
+  window.open(gmailURL, "_blank");
+});
+
   </script>
 
 </body>
