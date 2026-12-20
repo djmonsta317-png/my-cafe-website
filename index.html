@@ -1101,7 +1101,7 @@ button,input,select,textarea { font:inherit; }
     </form>
 
     <p class="booking-note">
-      送出後將開啟電子郵件草稿，請再按下寄送。<br>
+      送出後將開啟 Gmail 電子郵件草稿，請再按下寄送。<br>
       訂位需求需經店家回覆，才算完成確認。
     </p>
 
@@ -1241,7 +1241,7 @@ const localDate = new Date(
 
 dateInput.min = localDate;
 
-// 訂位表單
+// 訂位表單：直接開啟 Gmail，主旨與內文只編碼一次
 document.getElementById("bookingForm").addEventListener("submit", event => {
 
   event.preventDefault();
@@ -1255,9 +1255,9 @@ document.getElementById("bookingForm").addEventListener("submit", event => {
 
   const email = "djmonsta317@gmail.com";
 
-  const subject = encodeURIComponent("SUNLIGHT 網站訂位需求");
+  const subject = "SUNLIGHT 網站訂位需求";
 
- const body =
+  const body =
     "SUNLIGHT 訂位需求\n\n" +
     "姓名：" + name + "\n" +
     "電話：" + phone + "\n" +
@@ -1267,8 +1267,16 @@ document.getElementById("bookingForm").addEventListener("submit", event => {
     "備註：" + note + "\n\n" +
     "此為訂位申請，請店家回覆確認。";
 
-  window.location.href =
-    "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(email) + "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  const gmailUrl = new URL("https://mail.google.com/mail/");
+
+  gmailUrl.searchParams.set("view", "cm");
+  gmailUrl.searchParams.set("fs", "1");
+  gmailUrl.searchParams.set("to", email);
+  gmailUrl.searchParams.set("su", subject);
+  gmailUrl.searchParams.set("body", body);
+
+  window.location.href = gmailUrl.toString();
+
 });
 
 </script>
