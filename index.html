@@ -1257,7 +1257,7 @@ document.getElementById("bookingForm").addEventListener("submit", event => {
 
   const subject = encodeURIComponent("SUNLIGHT 網站訂位需求");
 
-  const body = encodeURIComponent(
+ const body =
     "SUNLIGHT 訂位需求\n\n" +
     "姓名：" + name + "\n" +
     "電話：" + phone + "\n" +
@@ -1265,8 +1265,7 @@ document.getElementById("bookingForm").addEventListener("submit", event => {
     "時間：" + time + "\n" +
     "人數：" + guests + "\n" +
     "備註：" + note + "\n\n" +
-    "此為訂位申請，請店家回覆確認。"
-  );
+    "此為訂位申請，請店家回覆確認。";
 
   window.location.href =
     "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(email) + "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
