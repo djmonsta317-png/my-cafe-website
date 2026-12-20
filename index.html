@@ -1,465 +1,1279 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f2e9">
-  <meta name="description" content="SUNLIGHT 日光咖啡｜用一杯好咖啡與手作甜點，收藏日常裡的溫柔時光。">
-  <title>SUNLIGHT 日光咖啡｜把午後留給自己</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --cream:#f7f2e9; --paper:#fffdf8; --ink:#35271f; --muted:#817367;
-      --brown:#5b4030; --coffee:#8b6549; --gold:#bd956c; --line:#e8dfd3;
-      --sage:#7d8871; --shadow:0 18px 55px rgba(53,39,31,.09);
-      --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC",sans-serif;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:90px}
-    body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.8}
-    body.menu-open{overflow:hidden}
-    img{display:block;max-width:100%}
-    a{color:inherit;text-decoration:none}
-    button,input,select,textarea{font:inherit}
-    button,a{-webkit-tap-highlight-color:transparent}
-    .wrap{width:min(1160px,88%);margin:auto}
-    .eyebrow{font:600 11px "DM Sans",sans-serif;letter-spacing:3px;color:var(--coffee);text-transform:uppercase}
-    .section-head{text-align:center;margin:0 auto 42px;max-width:660px}
-    .section-head h2{font:500 clamp(30px,4vw,43px)/1.3 var(--serif);letter-spacing:2px;margin:10px 0}
-    .section-head p{color:var(--muted);margin:0;font-size:14px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 24px;border:1px solid var(--brown);background:var(--brown);color:#fff;border-radius:2px;font-size:13px;letter-spacing:1px;cursor:pointer;transition:.25s}
-    .btn:hover{background:var(--coffee);border-color:var(--coffee);transform:translateY(-2px)}
-    .btn-outline{background:transparent;color:var(--brown)}
-    .btn-outline:hover{color:#fff}
-    .topbar{background:var(--brown);color:#f9f4ec;text-align:center;padding:7px 15px;font-size:11px;letter-spacing:1.5px}
-    header{position:sticky;top:0;z-index:20;background:rgba(255,253,248,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(91,64,48,.08)}
-    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:25px}
-    .brand{display:flex;align-items:center;gap:11px;white-space:nowrap}
-    .brand-mark{width:35px;height:35px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--coffee);font-size:17px}
-    .brand-name{font:600 19px "DM Sans",sans-serif;letter-spacing:4px}
-    .brand-sub{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);line-height:1.2;margin-top:1px}
-    .nav-links{display:flex;align-items:center;gap:27px;font-size:12px;color:#59483c}
-    .nav-links a{transition:color .2s}
-    .nav-links a:hover{color:var(--gold)}
-    .nav-cta{padding:9px 17px;border:1px solid var(--coffee);color:var(--coffee)}
-    .nav-cta:hover{background:var(--brown);color:#fff}
-    .menu-toggle{display:none;border:0;background:none;color:var(--brown);font-size:25px;cursor:pointer}
-    .hero{min-height:660px;display:flex;align-items:center;position:relative;isolation:isolate;color:white;background:#4a392e}
-    .hero:before{content:"";position:absolute;inset:0;z-index:-2;background:url("https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=2200&q=85") center 52%/cover}
-    .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(31,23,18,.78),rgba(31,23,18,.35) 55%,rgba(31,23,18,.12))}
-    .hero-content{width:min(1160px,88%);margin:auto;padding:100px 0}
-    .hero .eyebrow{color:#e2c5a4}
-    .hero h1{font:500 clamp(48px,8vw,88px)/1.18 var(--serif);letter-spacing:7px;margin:22px 0 18px}
-    .hero h1 span{display:block;font:400 clamp(13px,1.5vw,17px) "DM Sans",sans-serif;letter-spacing:8px;margin-top:18px;color:#ead9c7}
-    .hero p{max-width:450px;color:#f1e9e0;font-size:15px;line-height:2;margin:0 0 32px}
-    .hero-actions{display:flex;gap:13px;flex-wrap:wrap}
-    .hero .btn{background:#f7f2e9;border-color:#f7f2e9;color:var(--brown)}
-    .hero .btn:hover{background:#e8d8c5;border-color:#e8d8c5}
-    .hero .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
-    .hero .btn-outline:hover{background:#fff;color:var(--brown)}
-    .hero-note{position:absolute;right:6%;bottom:35px;font:11px "DM Sans",sans-serif;letter-spacing:2px;color:#eee0d1}
-    .intro{padding:105px 0 100px}
-    .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
-    .intro-photo{position:relative;padding:0 35px 35px 0}
-    .intro-photo img{width:100%;height:480px;object-fit:cover}
-    .intro-photo:after{content:"";position:absolute;right:0;bottom:0;width:58%;height:55%;border:1px solid var(--gold);z-index:-1}
-    .intro-copy h2{font:500 clamp(30px,4vw,43px)/1.5 var(--serif);margin:13px 0 20px}
-    .intro-copy p{font-size:14px;color:var(--muted);line-height:2.2;margin:0 0 17px}
-    .signature{font:italic 24px "DM Sans",sans-serif;color:var(--coffee);margin-top:24px}
-    .values{background:#eee7dc;padding:38px 0}
-    .value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;text-align:center}
-    .value-item{padding:10px 20px}
-    .value-icon{font-size:24px;color:var(--coffee)}
-    .value-item h3{font:500 17px var(--serif);margin:8px 0 4px}
-    .value-item p{font-size:12px;color:var(--muted);margin:0}
-    .menu-section{padding:100px 0;background:var(--paper)}
-    .menu-tabs{display:flex;justify-content:center;gap:10px;margin:-12px 0 35px;flex-wrap:wrap}
-    .tab{border:1px solid var(--line);background:transparent;color:var(--muted);padding:9px 22px;font-size:12px;cursor:pointer;transition:.2s}
-    .tab.active,.tab:hover{background:var(--brown);border-color:var(--brown);color:white}
-    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-    .menu-card{background:#fff;border:1px solid #eee8df;transition:.3s;overflow:hidden}
-    .menu-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
-    .menu-card[hidden]{display:none}
-    .menu-image{height:245px;overflow:hidden;background:#e8dfd3}
-    .menu-image img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-    .menu-card:hover .menu-image img{transform:scale(1.045)}
-    .menu-info{padding:19px 21px 21px}
-    .menu-title-line{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-    .menu-info h3{font:500 18px var(--serif);margin:0}
-    .price{font:600 15px "DM Sans",sans-serif;color:var(--coffee);white-space:nowrap}
-    .menu-info p{font-size:12px;color:var(--muted);margin:7px 0 0}
-    .menu-footnote{text-align:center;color:var(--muted);font-size:11px;margin:28px 0 0}
-    .quote{padding:95px 0;text-align:center;background:linear-gradient(rgba(46,34,26,.64),rgba(46,34,26,.64)),url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=80") center/cover;color:#fff}
-    .quote blockquote{font:400 clamp(23px,3.2vw,36px)/1.8 var(--serif);max-width:760px;margin:14px auto 18px}
-    .quote p{font:11px "DM Sans",sans-serif;letter-spacing:3px;color:#e5d2bf}
-    .reservation{padding:100px 0;background:#eee7dc}
-    .booking-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:65px;align-items:start}
-    .booking-aside{padding-top:10px}
-    .booking-aside h2{font:500 37px/1.5 var(--serif);margin:12px 0 17px}
-    .booking-aside p{font-size:13px;color:var(--muted);line-height:2.1}
-    .booking-tip{margin-top:30px;padding:20px;border-left:2px solid var(--gold);background:rgba(255,253,248,.55);font-size:12px;color:#76695d}
-    .booking-form{background:var(--paper);padding:35px;box-shadow:var(--shadow)}
-    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
-    .field{margin-bottom:17px}
-    .field label{display:block;font-size:12px;font-weight:600;margin-bottom:7px;color:#554337}
-    .field input,.field select,.field textarea{width:100%;border:1px solid #ded5ca;background:#fff;padding:12px 13px;border-radius:0;color:var(--ink);outline:none;font-size:13px;transition:border .2s}
-    .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--coffee)}
-    .field textarea{min-height:95px;resize:vertical}
-    .required{color:#a45b42}
-    .booking-form .btn{width:100%;margin-top:4px}
-    .form-note{font-size:11px;color:var(--muted);text-align:center;margin:12px 0 0;line-height:1.8}
-    .contact{padding:95px 0;background:var(--paper)}
-    .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .contact-card{padding:27px 24px;border:1px solid var(--line);text-align:center}
-    .contact-card .icon{font-size:23px;color:var(--coffee)}
-    .contact-card h3{font:500 16px var(--serif);margin:9px 0 5px}
-    .contact-card p{font-size:12px;color:var(--muted);margin:0;line-height:1.9}
-    .contact-card a{color:var(--coffee);text-decoration:underline;text-underline-offset:3px}
-    .faq{padding:90px 0;background:var(--cream)}
-    .faq-list{max-width:760px;margin:auto}
-    details{border-bottom:1px solid #ded5ca;padding:18px 5px}
-    summary{cursor:pointer;list-style:none;font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:20px}
-    summary::-webkit-details-marker{display:none}
-    summary:after{content:"＋";color:var(--coffee);font-size:18px;font-weight:400}
-    details[open] summary:after{content:"－"}
-    details p{font-size:13px;color:var(--muted);margin:12px 30px 0 0}
-    footer{background:#30231c;color:#e9dfd4;padding:55px 0 22px}
-    .footer-top{display:flex;justify-content:space-between;gap:35px;align-items:flex-start;padding-bottom:35px}
-    .footer-brand .brand-name{font-size:22px;color:#fff}
-    .footer-brand p{font-size:12px;color:#b9a99a;margin:12px 0 0}
-    .footer-links{display:flex;gap:22px;flex-wrap:wrap;font-size:12px;color:#d4c6b8}
-    .footer-links a:hover{color:#fff}
-    .copyright{border-top:1px solid #59483d;padding-top:18px;text-align:center;font:10px "DM Sans",sans-serif;letter-spacing:1px;color:#a99583}
-    .back-top{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border:0;background:var(--brown);color:white;border-radius:50%;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:.25s;z-index:15}
-    .back-top.show{opacity:1;pointer-events:auto;transform:none}
-    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-    .reveal.visible{opacity:1;transform:none}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SUNLIGHT 精品咖啡與手作甜點，在陽光裡享受生活的美好。">
+<title>SUNLIGHT | Coffee & Dessert</title>
 
-    /* SUNLIGHT 動態細節：柔和進場、漂浮光暈、卡片交錯與互動回饋 */
-    @keyframes heroFadeUp {
-      from { opacity: 0; transform: translate3d(0, 28px, 0); }
-      to   { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    @keyframes heroImageIn {
-      from { transform: scale(1.075); filter: brightness(.72); }
-      to   { transform: scale(1); filter: brightness(1); }
-    }
-    @keyframes sunDrift {
-      0%,100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-13px) rotate(7deg); }
-    }
-    @keyframes softGlow {
-      0%,100% { opacity: .35; transform: scale(.96); }
-      50% { opacity: .7; transform: scale(1.06); }
-    }
-    @keyframes lineGrow {
-      from { transform: scaleX(0); transform-origin: left; }
-      to { transform: scaleX(1); transform-origin: left; }
-    }
-    @keyframes buttonShine {
-      0% { transform: translateX(-150%) skewX(-20deg); }
-      55%,100% { transform: translateX(220%) skewX(-20deg); }
-    }
-    .hero:before { animation: heroImageIn 1.8s cubic-bezier(.2,.7,.2,1) both; }
-    .hero-content > .eyebrow { animation: heroFadeUp .8s .15s both; }
-    .hero h1 { animation: heroFadeUp .9s .3s both; }
-    .hero-content > p { animation: heroFadeUp .9s .48s both; }
-    .hero-actions { animation: heroFadeUp .9s .64s both; }
-    .hero:after { pointer-events:none; }
-    .hero-content { position:relative; }
-    .hero-content:after {
-      content:""; position:absolute; z-index:-1; width:240px; height:240px;
-      left:-85px; top:15%; border-radius:50%;
-      background:radial-gradient(circle,rgba(226,197,164,.17),transparent 68%);
-      animation:softGlow 6s ease-in-out infinite;
-      pointer-events:none;
-    }
-    .hero-note { animation:heroFadeUp 1s 1s both; }
-    .brand-mark { transition:transform .5s ease, background .3s ease; }
-    .brand:hover .brand-mark { transform:rotate(35deg); background:#f1e7d9; }
-    .nav-links a:not(.nav-cta) { position:relative; }
-    .nav-links a:not(.nav-cta):after {
-      content:""; position:absolute; left:0; right:100%; bottom:-5px;
-      height:1px; background:var(--gold); transition:right .3s ease;
-    }
-    .nav-links a:not(.nav-cta):hover:after { right:0; }
-    .btn { position:relative; overflow:hidden; }
-    .btn:before {
-      content:""; position:absolute; top:-20%; bottom:-20%; left:0; width:35%;
-      background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);
-      transform:translateX(-150%) skewX(-20deg);
-    }
-    .btn:hover:before { animation:buttonShine .8s ease; }
-    .intro-photo img { transition:transform .9s cubic-bezier(.2,.7,.2,1), filter .5s; }
-    .intro-photo:hover img { transform:scale(1.025); filter:saturate(1.08); }
-    .value-item { transition:transform .35s ease; }
-    .value-item:hover { transform:translateY(-7px); }
-    .value-icon { display:inline-block; transition:transform .45s ease; }
-    .value-item:hover .value-icon { transform:rotate(-12deg) scale(1.18); }
-    .menu-card { transform:translateY(0); }
-    .menu-card:hover .menu-image img { filter:saturate(1.08); }
-    .menu-image { position:relative; }
-    .menu-image:after {
-      content:""; position:absolute; inset:0;
-      background:linear-gradient(180deg,transparent 60%,rgba(35,25,18,.12));
-      opacity:0; transition:opacity .35s; pointer-events:none;
-    }
-    .menu-card:hover .menu-image:after { opacity:1; }
-    .contact-card { transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
-    .contact-card:hover { transform:translateY(-5px); box-shadow:0 12px 30px rgba(53,39,31,.07); border-color:#c9ae91; }
-    details { transition:background .25s ease; }
-    details[open] { background:rgba(255,253,248,.55); padding-left:14px; padding-right:14px; }
-    .back-top { box-shadow:0 7px 20px rgba(53,39,31,.2); }
-    .back-top:hover { transform:translateY(-4px) rotate(-8deg); }
-    .reveal { transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
-    .reveal.visible { transition-delay:var(--reveal-delay,0ms); }
-    @media (prefers-reduced-motion: reduce) {
-      .hero:before,.hero-content > .eyebrow,.hero h1,.hero-content > p,.hero-actions,.hero-note,
-      .hero-content:after { animation:none!important; }
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    @media(max-width:850px){
-      .nav-links{gap:15px}.intro-grid{gap:45px}.booking-layout{gap:30px}
-      .menu-grid{grid-template-columns:repeat(2,1fr)}
-    }
-    @media(max-width:650px){
-      .wrap{width:90%}.topbar{font-size:10px}
-      .nav{height:68px}.menu-toggle{display:block}
-      .nav-links{display:none;position:absolute;left:0;right:0;top:68px;background:var(--paper);padding:20px 5% 25px;box-shadow:0 15px 25px #35271f12;flex-direction:column;align-items:stretch;gap:0}
-      .nav-links.open{display:flex}.nav-links a{padding:11px 4px;border-bottom:1px solid var(--line)}
-      .nav-links .nav-cta{text-align:center;margin-top:12px;border:1px solid var(--coffee)}
-      .hero{min-height:590px}.hero-content{width:90%;padding:85px 0}.hero h1{letter-spacing:4px}
-      .hero-note{display:none}.intro{padding:70px 0}.intro-grid{grid-template-columns:1fr;gap:35px}
-      .intro-photo{padding:0 20px 20px 0}.intro-photo img{height:350px}
-      .value-grid{grid-template-columns:1fr;gap:18px}.value-item{padding:4px 10px}
-      .menu-section,.reservation{padding:72px 0}.menu-grid{gap:13px}.menu-image{height:175px}
-      .menu-info{padding:13px}.menu-info h3{font-size:15px}.menu-info p{font-size:11px}.price{font-size:13px}
-      .menu-title-line{display:block}.price{display:block;margin-top:5px}
-      .quote{padding:70px 0}.booking-layout{grid-template-columns:1fr;gap:28px}.booking-aside h2{font-size:30px}
-            .booking-form{padding:22px}.form-grid{grid-template-columns:1fr;gap:0}
-      .contact{padding:70px 0}.contact-grid{grid-template-columns:1fr}
-      .faq{padding:70px 0}.footer-top{flex-direction:column}
-    }
-    @media(max-width:390px){.menu-grid{grid-template-columns:1fr}.menu-image{height:220px}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
-  </style>
+<style>
+:root {
+  --cream:#f7f0e6;
+  --paper:#fffaf3;
+  --brown:#4b3021;
+  --coffee:#815637;
+  --gold:#bd8b50;
+  --muted:#887666;
+  --line:#e8daca;
+}
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--brown);
+  font-family:"DM Sans","Noto Serif TC",sans-serif;
+}
+
+a { color:inherit; text-decoration:none; }
+
+img { display:block; width:100%; object-fit:cover; }
+
+button,input,select,textarea { font:inherit; }
+
+.container {
+  width:min(1180px,90%);
+  margin:auto;
+}
+
+.section { padding:95px 0; }
+
+.eyebrow {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+}
+
+.section-title {
+  font-family:"Noto Serif TC",serif;
+  font-size:clamp(30px,4vw,45px);
+  font-weight:500;
+  line-height:1.5;
+  margin:12px 0;
+}
+
+.section-desc {
+  color:var(--muted);
+  line-height:2;
+  font-size:14px;
+}
+
+.center { text-align:center; }
+
+.btn {
+  display:inline-block;
+  border:1px solid var(--brown);
+  background:var(--brown);
+  color:white;
+  padding:14px 27px;
+  font-size:12px;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.btn:hover {
+  background:var(--gold);
+  border-color:var(--gold);
+  transform:translateY(-3px);
+}
+
+/* NAVIGATION */
+
+.nav {
+  height:78px;
+  padding:0 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(255,250,243,.96);
+  position:sticky;
+  top:0;
+  z-index:100;
+  border-bottom:1px solid var(--line);
+}
+
+.logo {
+  font-family:"Noto Serif TC",serif;
+  font-size:25px;
+  letter-spacing:5px;
+  font-weight:600;
+}
+
+.logo small {
+  display:block;
+  font:9px "DM Sans",sans-serif;
+  letter-spacing:4px;
+  color:var(--gold);
+  text-align:center;
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:25px;
+  font-size:12px;
+}
+
+.nav-links a { transition:.3s; }
+.nav-links a:hover { color:var(--gold); }
+
+.nav-book {
+  background:var(--brown);
+  color:white!important;
+  padding:12px 20px;
+  border-radius:30px;
+}
+
+.menu-toggle {
+  display:none;
+  border:0;
+  background:none;
+  font-size:26px;
+  color:var(--brown);
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height:650px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:var(--cream);
+}
+
+.hero-copy {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:65px 12%;
+}
+
+.hero h1 {
+  font-family:"Noto Serif TC",serif;
+  font-weight:400;
+  font-size:clamp(43px,5.5vw,70px);
+  line-height:1.4;
+  letter-spacing:5px;
+  margin:18px 0;
+}
+
+.hero h1 span { color:var(--gold); }
+
+.hero-script {
+  font-family:Georgia,serif;
+  font-style:italic;
+  color:var(--gold);
+  font-size:23px;
+}
+
+.hero-copy p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:2.2;
+  max-width:410px;
+  margin-bottom:30px;
+}
+
+.hero-image {
+  min-height:550px;
+  background:
+    linear-gradient(90deg,rgba(40,25,12,.08),transparent),
+    url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1500&q=90") center/cover;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:65px;
+  align-items:center;
+}
+
+.about-image {
+  height:470px;
+  overflow:hidden;
+}
+
+.about-image img {
+  height:100%;
+  transition:.8s;
+}
+
+.about-image:hover img { transform:scale(1.05); }
+
+.about-copy p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:2.2;
+}
+
+/* MENU */
+
+.menu-section { background:var(--cream); }
+
+.filters {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin:35px 0 40px;
+}
+
+.filter {
+  border:1px solid var(--line);
+  background:transparent;
+  padding:11px 21px;
+  color:var(--brown);
+  cursor:pointer;
+  transition:.3s;
+  font-size:12px;
+}
+
+.filter.active,.filter:hover {
+  background:var(--brown);
+  color:white;
+  border-color:var(--brown);
+}
+
+.menu-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+
+.menu-card {
+  background:var(--paper);
+  transition:.35s;
+  overflow:hidden;
+}
+
+.menu-card:hover {
+  transform:translateY(-6px);
+  box-shadow:0 15px 35px rgba(60,35,15,.1);
+}
+
+.menu-image { overflow:hidden; }
+
+.menu-card img {
+  height:245px;
+  transition:.6s;
+}
+
+.menu-card:hover img { transform:scale(1.05); }
+
+.menu-info { padding:20px; }
+
+.menu-info h3 {
+  font-family:"Noto Serif TC",serif;
+  font-size:19px;
+  font-weight:500;
+  margin:0 0 8px;
+}
+
+.menu-info p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+  min-height:48px;
+}
+
+.menu-meta {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-top:1px solid var(--line);
+  padding-top:14px;
+  margin-top:14px;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+.price {
+  color:var(--coffee);
+  font-size:16px;
+  font-weight:600;
+  letter-spacing:0;
+}
+
+/* COFFEE BEANS */
+
+.beans {
+  background:var(--brown);
+  color:white;
+}
+
+.beans-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:center;
+}
+
+.beans-image { height:480px; }
+
+.beans .section-desc { color:#dfd1c3; }
+
+.bean-details {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+  border-top:1px solid rgba(255,255,255,.2);
+  padding-top:22px;
+  margin-top:25px;
+}
+
+.bean-details strong {
+  display:block;
+  color:#d6ad7c;
+  font-size:12px;
+  margin-bottom:8px;
+}
+
+.bean-details span {
+  font-size:13px;
+  color:#eee2d6;
+}
+
+/* INGREDIENTS */
+
+.ingredient-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px;
+  margin-top:42px;
+}
+
+.ingredient-card img { height:220px; }
+
+.ingredient-card h3 {
+  font-family:"Noto Serif TC",serif;
+  font-weight:500;
+  font-size:18px;
+}
+
+.ingredient-card p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+}
+
+/* STORY */
+
+.story { background:var(--cream); }
+
+.story-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:center;
+}
+
+.story-grid img { height:440px; }
+
+.story-grid p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:2.2;
+}
+
+/* GALLERY */
+
+.gallery-grid {
+  display:grid;
+  grid-template-columns:1.2fr 1fr 1fr;
+  grid-template-rows:220px 220px;
+  gap:12px;
+  margin-top:40px;
+}
+
+.gallery-grid img {
+  height:100%;
+  transition:.5s;
+}
+
+.gallery-grid img:hover { filter:brightness(.82); }
+
+.gallery-grid .tall { grid-row:span 2; }
+
+/* RESERVATION */
+
+.reservation { background:var(--cream); }
+
+.booking-form {
+  max-width:720px;
+  margin:40px auto 0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  text-align:left;
+}
+
+.field.full { grid-column:1/-1; }
+
+.field label {
+  display:block;
+  font-size:12px;
+  letter-spacing:1px;
+  margin-bottom:8px;
+}
+
+.field input,.field select,.field textarea {
+  width:100%;
+  padding:14px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--brown);
+  outline:none;
+}
+
+.field input:focus,.field textarea:focus,.field select:focus {
+  border-color:var(--gold);
+}
+
+.field textarea {
+  min-height:100px;
+  resize:vertical;
+}
+
+.booking-form button { grid-column:1/-1; }
+
+.booking-note {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+  margin-top:20px;
+}
+
+/* CONTACT */
+
+.contact-strip {
+  background:#efe2d1;
+  padding:35px 0;
+}
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+  text-align:center;
+}
+
+.contact-item strong {
+  display:block;
+  font-family:"Noto Serif TC",serif;
+  margin-bottom:10px;
+}
+
+.contact-item span {
+  font-size:13px;
+  color:var(--coffee);
+  line-height:1.9;
+}
+
+/* FOOTER */
+
+.footer {
+  background:#302219;
+  color:white;
+  padding:55px 0 25px;
+}
+
+.footer-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:45px;
+}
+
+.footer .logo { color:white; }
+
+.footer h3 {
+  font-family:"Noto Serif TC",serif;
+  font-weight:400;
+}
+
+.footer p,.footer a {
+  color:#d2c2b3;
+  font-size:12px;
+  line-height:2.2;
+}
+
+.footer a:hover { color:#e7bd86; }
+
+.copyright {
+  text-align:center;
+  border-top:1px solid rgba(255,255,255,.15);
+  margin-top:35px;
+  padding-top:20px;
+  font-size:11px;
+  color:#b9a99a;
+}
+
+/* ANIMATION */
+
+.reveal {
+  opacity:0;
+  transform:translateY(25px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(max-width:850px) {
+  .nav { height:70px; }
+  .menu-toggle { display:block; }
+
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:70px;
+    left:0;
+    right:0;
+    padding:25px;
+    background:var(--paper);
+    flex-direction:column;
+    border-bottom:1px solid var(--line);
+  }
+
+  .nav-links.open { display:flex; }
+
+  .hero { grid-template-columns:1fr; }
+  .hero-copy { padding:65px 8%; }
+  .hero-image { min-height:400px; }
+
+  .about-grid,.beans-grid,.story-grid {
+    grid-template-columns:1fr;
+    gap:35px;
+  }
+
+  .menu-grid { grid-template-columns:repeat(2,1fr); }
+  .ingredient-grid { grid-template-columns:repeat(2,1fr); }
+
+  .gallery-grid {
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:190px 190px;
+  }
+
+  .footer-grid { grid-template-columns:1fr 1fr; }
+}
+
+@media(max-width:520px) {
+  .section { padding:70px 0; }
+
+  .menu-grid,.ingredient-grid { grid-template-columns:1fr; }
+
+  .booking-form { grid-template-columns:1fr; }
+
+  .field.full,.booking-form button { grid-column:auto; }
+
+  .contact-grid { grid-template-columns:1fr; }
+
+  .gallery-grid {
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:150px 150px;
+  }
+
+  .footer-grid { grid-template-columns:1fr; }
+
+  .about-image,.beans-image,.story-grid img { height:320px; }
+}
+</style>
 </head>
+
 <body>
-  <div class="topbar">GOOD COFFEE · GOOD MOOD · EVERY DAY</div>
-  <header>
-    <div class="nav wrap">
-      <a class="brand" href="#home" aria-label="SUNLIGHT 首頁">
-        <span class="brand-mark">☼</span>
-        <span><span class="brand-name">SUNLIGHT</span><span class="brand-sub">日光咖啡 · CAFE</span></span>
-      </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="開啟選單" aria-expanded="false">☰</button>
-      <nav class="nav-links" id="navLinks" aria-label="主要導覽">
-        <a href="#about">關於我們</a><a href="#menu">精選菜單</a><a href="#reservation">線上訂位</a><a href="#contact">聯絡資訊</a>
-        <a class="nav-cta" href="#reservation">預約座位 ↗</a>
-      </nav>
+
+<header class="nav">
+  <a href="#home" class="logo">
+    SUNLIGHT
+    <small>COFFEE & DESSERT</small>
+  </a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="開啟選單">☰</button>
+
+  <nav class="nav-links" id="navLinks">
+    <a href="#home">首頁</a>
+    <a href="#about">關於我們</a>
+    <a href="#menu">精選菜單</a>
+    <a href="#beans">咖啡豆</a>
+    <a href="#ingredients">食材理念</a>
+    <a href="#gallery">空間環境</a>
+    <a href="#reservation" class="nav-book">預約座位 →</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow">WELCOME TO SUNLIGHT</div>
+    <div class="hero-script">A Little Moment of Sunshine</div>
+
+    <h1>把日子，<br>過成喜歡的<span>樣子。</span></h1>
+
+    <p>
+      在陽光灑落的午後，來一杯香醇咖啡，
+      品嚐一份手作甜點。
+      讓生活慢下來，找回屬於自己的溫柔時光。
+    </p>
+
+    <div>
+      <a href="#menu" class="btn">探索我們的菜單　→</a>
     </div>
-  </header>
+  </div>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <div class="eyebrow">A LITTLE SUNSHINE IN YOUR DAY</div>
-        <h1>把午後<br>留給自己<span>YOUR SLOW MOMENT STARTS HERE</span></h1>
-        <p>讓咖啡香慢慢散開，讓時間稍微放慢。<br>在 SUNLIGHT，遇見一段剛剛好的日常美好。</p>
-        <div class="hero-actions">
-          <a class="btn" href="#menu">探索精選菜單　↗</a>
-          <a class="btn btn-outline" href="#about">認識 SUNLIGHT</a>
-        </div>
-      </div>
-      <div class="hero-note">SLOW DOWN · TAKE A BREATH · ENJOY</div>
-    </section>
+  <div class="hero-image"></div>
+</section>
 
-    <section class="intro" id="about">
-      <div class="wrap intro-grid">
-        <div class="intro-photo reveal">
-          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=85" alt="陽光灑落的咖啡與桌面" loading="lazy">
-        </div>
-        <div class="intro-copy reveal">
-          <div class="eyebrow">OUR STORY</div>
-          <h2>一杯咖啡的時間，<br>剛好遇見生活的美好。</h2>
-          <p>生活有時候走得太快，我們想留一個地方，讓你可以安心坐下來，喝杯喜歡的咖啡，享受一份用心製作的甜點。</p>
-          <p>SUNLIGHT 相信，美好的日常不必太複雜。從咖啡香氣、食材風味到空間裡的每一束光，都希望成為你願意再次回來的小小理由。</p>
-          <div class="signature">Stay a little. Feel the sunlight.</div>
-        </div>
-      </div>
-    </section>
+<!-- ABOUT -->
 
-    <section class="values">
-      <div class="wrap value-grid">
-        <div class="value-item reveal"><div class="value-icon">☕</div><h3>用心沖煮</h3><p>細心呈現每一杯咖啡的風味。</p></div>
-        <div class="value-item reveal"><div class="value-icon">✿</div><h3>每日美好</h3><p>以一份甜點，點亮平凡的日子。</p></div>
-        <div class="value-item reveal"><div class="value-icon">☼</div><h3>自在時光</h3><p>留一個舒適角落，享受自己的節奏。</p></div>
-      </div>
-    </section>
+<section class="section" id="about">
+  <div class="container about-grid reveal">
 
-    <section class="menu-section" id="menu">
-      <div class="wrap">
-        <div class="section-head reveal"><div class="eyebrow">MADE WITH CARE</div><h2>OUR MENU</h2><p>從第一口咖啡，到最後一口甜點，都是值得期待的小事。</p></div>
-        <div class="menu-tabs" role="group" aria-label="菜單分類">
-          <button class="tab active" data-filter="all" type="button">全部品項</button>
-          <button class="tab" data-filter="coffee" type="button">咖啡飲品</button>
-          <button class="tab" data-filter="dessert" type="button">手作甜點</button>
-        </div>
-        <div class="menu-grid" id="menuGrid">
-          <article class="menu-card reveal" data-category="coffee"><div class="menu-image"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=85" alt="經典拿鐵咖啡" loading="lazy"></div><div class="menu-info"><div class="menu-title-line"><h3>經典拿鐵</h3><span class="price">NT$ 140</span></div><p>濃郁咖啡與綿密鮮奶，口感溫柔順口。</p></div></article>
-          <article class="menu-card reveal" data-category="coffee"><div class="menu-image"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=85" alt="經典美式咖啡" loading="lazy"></div><div class="menu-info"><div class="menu-title-line"><h3>經典美式</h3><span class="price">NT$ 110</span></div><p>清爽醇厚的咖啡香氣，簡單而耐喝。</p></div></article>
-          <article class="menu-card reveal" data-category="coffee"><div class="menu-image"><img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=800&q=85" alt="卡布奇諾咖啡" loading="lazy"></div><div class="menu-info"><div class="menu-title-line"><h3>卡布奇諾</h3><span class="price">NT$ 145</span></div><p>細緻奶泡與濃縮咖啡交織的經典風味。</p></div></article>
-          <article class="menu-card reveal" data-category="dessert"><div class="menu-image"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=85" alt="濃郁巧克力蛋糕" loading="lazy"></div><div class="menu-info"><div class="menu-title-line"><h3>巧克力蛋糕</h3><span class="price">NT$ 160</span></div><p>濃郁可可香氣，獻給喜歡大人系甜味的你。</p></div></article>
-          <article class="menu-card reveal" data-category="dessert"><div class="menu-image"><img src="https://images.unsplash.com/photo-1623334044303-241021148842?auto=format&fit=crop&w=800&q=85" alt="金黃酥脆的手作可頌" loading="lazy"></div><div class="menu-info"><div class="menu-title-line"><h3>手作可頌</h3><span class="price">NT$ 90</span></div><p>層層酥香、奶油氣息滿滿的午後點心。</p></div></article>
-          <article class="menu-card reveal" data-category="dessert"><div class="menu-image"><img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=85" alt="綿密起司蛋糕" loading="lazy"></div><div class="menu-info"><div class="menu-title-line"><h3>起司蛋糕</h3><span class="price">NT$ 150</span></div><p>綿密細緻、乳香醇厚的經典甜點。</p></div></article>
-        </div>
-        <p class="menu-footnote">※ 菜單品項與價格如有調整，請以店內現場公告為準。</p>
-      </div>
-    </section>
+    <div class="about-image">
+      <img
+        src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1100&q=85"
+        alt="SUNLIGHT 咖啡廳風格空間">
+    </div>
 
-    <section class="quote">
-      <div class="wrap reveal"><div class="eyebrow" style="color:#e4c7a7">A MOMENT FOR YOURSELF</div><blockquote>「日子不一定每天都晴朗，<br>但總能為自己留一點陽光。」</blockquote><p>SUNLIGHT CAFE · YOUR EVERYDAY HIDEAWAY</p></div>
-    </section>
+    <div class="about-copy">
+      <div class="eyebrow">ABOUT SUNLIGHT</div>
 
-    <section class="reservation" id="reservation">
-      <div class="wrap booking-layout">
-        <div class="booking-aside reveal">
-          <div class="eyebrow">BOOK YOUR TABLE</div>
-          <h2>預約一段<br>美好的咖啡時光。</h2>
-          <p>無論是獨自享受午後、朋友相聚，或是特別的日子，都歡迎提前預約，讓我們為你準備舒適的座位。</p>
-          <div class="booking-tip">✦　填寫右側表單後，系統會開啟 Gmail 草稿。請確認內容並按下「寄出」，店家收到後會再與你確認訂位。</div>
+      <h2 class="section-title">
+        讓每個午後<br>
+        都有一點陽光。
+      </h2>
+
+      <p>
+        SUNLIGHT 相信，生活裡最美好的事情，
+        往往藏在簡單的日常之中。
+      </p>
+
+      <p>
+        從咖啡豆的挑選、甜點的製作，
+        到空間裡每一個溫暖的細節，
+        我們希望帶給每位來訪的朋友，
+        一段自在、舒服而值得珍藏的時光。
+      </p>
+
+      <a href="#story" class="btn">認識 SUNLIGHT →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- MENU -->
+
+<section class="section menu-section" id="menu">
+  <div class="container">
+
+    <div class="center reveal">
+      <div class="eyebrow">OUR MENU</div>
+      <h2 class="section-title">品味每一份美好。</h2>
+      <p class="section-desc">
+        從精品咖啡到手作甜點，每一口都是生活的小確幸。
+      </p>
+    </div>
+
+    <div class="filters">
+      <button class="filter active" data-filter="all">全部品項</button>
+      <button class="filter" data-filter="coffee">精品咖啡</button>
+      <button class="filter" data-filter="tea">茶飲</button>
+      <button class="filter" data-filter="dessert">手作甜點</button>
+      <button class="filter" data-filter="bakery">烘焙點心</button>
+    </div>
+
+    <div class="menu-grid">
+
+      <article class="menu-card" data-category="coffee">
+        <div class="menu-image">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=850&q=85" alt="海鹽焦糖拿鐵">
         </div>
-        <form class="booking-form reveal" id="bookingForm">
-          <div class="form-grid">
-            <div class="field"><label for="name">姓名 <span class="required">*</span></label><input id="name" name="name" autocomplete="name" placeholder="請輸入姓名" required></div>
-            <div class="field"><label for="phone">聯絡電話 <span class="required">*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="請輸入電話" required></div>
-            <div class="field"><label for="date">訂位日期 <span class="required">*</span></label><input id="date" name="date" type="date" required></div>
-            <div class="field"><label for="time">訂位時間 <span class="required">*</span></label><select id="time" name="time" required><option value="">請選擇時間</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option></select></div>
-            <div class="field"><label for="people">用餐人數 <span class="required">*</span></label><select id="people" name="people" required><option value="">請選擇人數</option><option>1 人</option><option>2 人</option><option>3 人</option><option>4 人</option><option>5 人</option><option>6 人</option><option>7 人以上</option></select></div>
-            <div class="field"><label for="email">電子郵件</label><input id="email" name="email" type="email" autocomplete="email" placeholder="選填"></div>
+        <div class="menu-info">
+          <h3>日光海鹽焦糖拿鐵</h3>
+          <p>濃縮咖啡融合細緻鮮乳與海鹽焦糖，奶香濃郁，尾韻帶著微微鹹甜。</p>
+          <div class="menu-meta">
+            <span>SEA SALT LATTE</span>
+            <span class="price">NT$160</span>
           </div>
-          <div class="field"><label for="message">其他需求</label><textarea id="message" name="message" placeholder="例如：靠窗座位、生日慶祝等（選填）"></textarea></div>
-          <button class="btn" type="submit">送出訂位申請　↗</button>
-          <p class="form-note">送出後請在 Gmail 草稿中按下寄出。訂位須經店家回覆確認才算完成。</p>
-        </form>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <div class="wrap">
-        <div class="section-head reveal"><div class="eyebrow">COME SAY HELLO</div><h2>CONTACT US</h2><p>期待在 SUNLIGHT 與你相遇。</p></div>
-        <div class="contact-grid">
-          <div class="contact-card reveal"><div class="icon">⌖</div><h3>店面地址</h3><p>請填入咖啡廳的實際地址<br>建議發布前更新此資訊</p></div>
-          <div class="contact-card reveal"><div class="icon">◷</div><h3>營業時間</h3><p>每日 10:00－20:00<br>如遇公休日或特殊營業時間，以店內公告為準</p></div>
-          <div class="contact-card reveal"><div class="icon">✉</div><h3>電子郵件</h3><p><a href="mailto:djmonsta317@gmail.com">djmonsta317@gmail.com</a><br>歡迎來信洽詢</p></div>
         </div>
-      </div>
-    </section>
+      </article>
 
-    <section class="faq">
-      <div class="wrap">
-        <div class="section-head reveal"><div class="eyebrow">GOOD TO KNOW</div><h2>常見問題</h2><p>預約前，先看看這些小提醒。</p></div>
-        <div class="faq-list reveal">
-          <details><summary>送出訂位表單就代表預約成功了嗎？</summary><p>還不是。表單會開啟 Gmail 草稿，請按下寄出；店家收到申請並回覆確認後，訂位才算完成。</p></details>
-          <details><summary>可以指定座位嗎？</summary><p>可以在「其他需求」欄位備註希望的座位，我們會盡量協助安排，實際仍以當日現場狀況為準。</p></details>
-          <details><summary>菜單與價格會變動嗎？</summary><p>可能因季節、食材供應或店內活動調整，請以店內最新公告為準。</p></details>
+      <article class="menu-card" data-category="coffee">
+        <div class="menu-image">
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=850&q=85" alt="手沖咖啡">
         </div>
-      </div>
-    </section>
-  </main>
+        <div class="menu-info">
+          <h3>衣索比亞花香手沖</h3>
+          <p>精選淺焙豆款，帶有柑橘、茉莉花香與淡雅茶感，清爽而有層次。</p>
+          <div class="menu-meta">
+            <span>POUR OVER</span>
+            <span class="price">NT$190</span>
+          </div>
+        </div>
+      </article>
 
-  <footer>
-    <div class="wrap">
-      <div class="footer-top">
-        <div class="footer-brand"><div class="brand-name">☼ SUNLIGHT</div><p>把午後留給自己。<br>一杯咖啡，一段美好的時光。</p></div>
-        <div class="footer-links"><a href="#about">關於我們</a><a href="#menu">精選菜單</a><a href="#reservation">線上訂位</a><a href="#contact">聯絡資訊</a></div>
-      </div>
-      <div class="copyright">© <span id="year"></span> SUNLIGHT CAFE. ALL RIGHTS RESERVED.</div>
+      <article class="menu-card" data-category="coffee">
+        <div class="menu-image">
+          <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=850&q=85" alt="冰美式咖啡">
+        </div>
+        <div class="menu-info">
+          <h3>晨光冰美式</h3>
+          <p>清爽俐落的咖啡香氣，帶有柔和果酸與回甘，適合喜歡純粹風味的你。</p>
+          <div class="menu-meta">
+            <span>ICED AMERICANO</span>
+            <span class="price">NT$120</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card" data-category="coffee">
+        <div class="menu-image">
+          <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=850&q=85" alt="卡布奇諾">
+        </div>
+        <div class="menu-info">
+          <h3>經典卡布奇諾</h3>
+          <p>濃縮咖啡搭配綿密奶泡，咖啡香氣與奶香取得細膩平衡。</p>
+          <div class="menu-meta">
+            <span>CAPPUCCINO</span>
+            <span class="price">NT$150</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card" data-category="tea">
+        <div class="menu-image">
+          <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=850&q=85" alt="伯爵鮮奶茶">
+        </div>
+        <div class="menu-info">
+          <h3>伯爵鮮奶茶</h3>
+          <p>佛手柑香氣搭配柔滑奶香，茶韻溫潤，帶來優雅的午後享受。</p>
+          <div class="menu-meta">
+            <span>EARL GREY MILK TEA</span>
+            <span class="price">NT$140</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card" data-category="tea">
+        <div class="menu-image">
+          <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=850&q=85" alt="水果茶">
+        </div>
+        <div class="menu-info">
+          <h3>晨曦季節水果茶</h3>
+          <p>以茶香為基底，搭配果香與清新酸甜，讓午後多一份輕盈。</p>
+          <div class="menu-meta">
+            <span>FRUIT TEA</span>
+            <span class="price">NT$160</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card" data-category="dessert">
+        <div class="menu-image">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=850&q=85" alt="巧克力蛋糕">
+        </div>
+        <div class="menu-info">
+          <h3>濃情巧克力蛋糕</h3>
+          <p>可可與巧克力交織出濃郁香氣，柔軟細緻的蛋糕體帶來幸福滋味。</p>
+          <div class="menu-meta">
+            <span>CHOCOLATE CAKE</span>
+            <span class="price">NT$170</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card" data-category="dessert">
+        <div class="menu-image">
+          <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=850&q=85" alt="草莓蛋糕">
+        </div>
+        <div class="menu-info">
+          <h3>草莓香緹蛋糕</h3>
+          <p>新鮮草莓搭配柔軟蛋糕與香甜鮮奶油，呈現清爽酸甜的口感。</p>
+          <div class="menu-meta">
+            <span>STRAWBERRY CAKE</span>
+            <span class="price">NT$180</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card" data-category="dessert">
+        <div class="menu-image">
+          <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=850&q=85" alt="抹茶甜點">
+        </div>
+        <div class="menu-info">
+          <h3>京都抹茶生乳捲</h3>
+          <p>抹茶香氣融合柔滑生乳餡，入口細緻，帶有微苦回甘的茶韻。</p>
+          <div class="menu-meta">
+            <span>MATCHA ROLL</span>
+            <span class="price">NT$165</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card" data-category="bakery">
+        <div class="menu-image">
+          <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=850&q=85" alt="法式可頌">
+        </div>
+        <div class="menu-info">
+          <h3>法式奶油可頌</h3>
+          <p>層層酥脆的外皮，搭配溫柔奶油香氣，簡單卻令人難忘。</p>
+          <div class="menu-meta">
+            <span>BUTTER CROISSANT</span>
+            <span class="price">NT$95</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card" data-category="bakery">
+        <div class="menu-image">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=850&q=85" alt="手作麵包">
+        </div>
+        <div class="menu-info">
+          <h3>每日手作麵包</h3>
+          <p>以麵粉、酵母與時間慢慢製作，呈現樸實自然的麥香與口感。</p>
+          <div class="menu-meta">
+            <span>DAILY BREAD</span>
+            <span class="price">NT$100</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card" data-category="dessert">
+        <div class="menu-image">
+          <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=850&q=85" alt="莓果優格甜點">
+        </div>
+        <div class="menu-info">
+          <h3>莓果優格杯</h3>
+          <p>酸甜莓果搭配優格與穀物，口感清爽，適合喜歡輕甜滋味的你。</p>
+          <div class="menu-meta">
+            <span>BERRY YOGURT</span>
+            <span class="price">NT$150</span>
+          </div>
+        </div>
+      </article>
+
     </div>
-  </footer>
-  <button class="back-top" id="backTop" aria-label="回到頁首">↑</button>
+  </div>
+</section>
 
-  <script>
-    // 手機版導覽選單
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    menuToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.textContent = isOpen ? '×' : '☰';
+<!-- BEANS -->
+
+<section class="section beans" id="beans">
+  <div class="container beans-grid reveal">
+
+    <div>
+      <div class="eyebrow">OUR COFFEE BEANS</div>
+
+      <h2 class="section-title">
+        一杯好咖啡，<br>
+        從一顆好豆開始。
+      </h2>
+
+      <p class="section-desc">
+        我們喜歡咖啡豆各自獨特的個性。
+        從產區、品種、處理方式到烘焙程度，
+        每個細節都能創造不同的香氣與風味。
+      </p>
+
+      <p class="section-desc">
+        以阿拉比卡咖啡豆為主要選豆方向，
+        讓每杯咖啡都能展現自然香氣與細緻層次。
+        實際豆款依當季供應調整。
+      </p>
+
+      <div class="bean-details">
+        <div>
+          <strong>ORIGIN 產區</strong>
+          <span>依當季精選豆款</span>
+        </div>
+        <div>
+          <strong>VARIETY 品種</strong>
+          <span>阿拉比卡咖啡豆</span>
+        </div>
+        <div>
+          <strong>ROAST 烘焙</strong>
+          <span>淺焙至中焙</span>
+        </div>
+        <div>
+          <strong>FLAVOR 風味</strong>
+          <span>花香、果香、堅果</span>
+        </div>
+      </div>
+    </div>
+
+    <img class="beans-image"
+      src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1100&q=85"
+      alt="精選咖啡豆">
+
+  </div>
+</section>
+
+<!-- INGREDIENTS -->
+
+<section class="section" id="ingredients">
+  <div class="container">
+
+    <div class="center reveal">
+      <div class="eyebrow">FRESH INGREDIENTS</div>
+      <h2 class="section-title">用最好的食材，製作最美味的甜點。</h2>
+      <p class="section-desc">
+        美味來自細節，從原料開始，用心呈現每一份美好。
+      </p>
+    </div>
+
+    <div class="ingredient-grid">
+
+      <article class="ingredient-card reveal">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=85" alt="咖啡豆">
+        <h3>精選咖啡豆</h3>
+        <p>重視豆款香氣、烘焙與沖煮表現，讓咖啡展現自然風味。</p>
+      </article>
+
+      <article class="ingredient-card reveal">
+        <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=700&q=85" alt="奶油食材">
+        <h3>香濃奶油</h3>
+        <p>為烘焙帶來細緻奶香，讓可頌與蛋糕擁有迷人層次。</p>
+      </article>
+
+      <article class="ingredient-card reveal">
+        <img src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=700&q=85" alt="新鮮水果">
+        <h3>季節水果</h3>
+        <p>依季節搭配不同水果，呈現自然酸甜與清新果香。</p>
+      </article>
+
+      <article class="ingredient-card reveal">
+        <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=700&q=85" alt="抹茶粉">
+        <h3>細緻抹茶</h3>
+        <p>以茶香與微苦回甘的特色，打造優雅的抹茶甜點。</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+
+<section class="section story" id="story">
+  <div class="container story-grid reveal">
+
+    <img
+      src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1100&q=85"
+      alt="咖啡師沖煮咖啡">
+
+    <div>
+      <div class="eyebrow">OUR STORY</div>
+
+      <h2 class="section-title">
+        一間咖啡廳，<br>
+        一種生活態度。
+      </h2>
+
+      <p>
+        SUNLIGHT 不只是一間咖啡廳，
+        更是一個讓人放慢腳步、享受生活的地方。
+      </p>
+
+      <p>
+        我們喜歡咖啡的香氣、甜點的溫度，
+        也喜歡陽光落在桌面上的模樣。
+        這些看似平凡的小事，
+        就是我們想與你分享的美好。
+      </p>
+
+      <p>
+        希望每一次來到 SUNLIGHT，
+        都能成為你一天中值得期待的片刻。
+      </p>
+
+      <a href="#reservation" class="btn">來坐坐吧 →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALLERY -->
+
+<section class="section" id="gallery">
+  <div class="container">
+
+    <div class="center reveal">
+      <div class="eyebrow">OUR SPACE</div>
+      <h2 class="section-title">在陽光裡，享受片刻寧靜。</h2>
+      <p class="section-desc">每個角落，都留給生活一點溫柔。</p>
+    </div>
+
+    <div class="gallery-grid">
+      <img class="tall" src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=85" alt="咖啡廳環境">
+      <img src="https://images.unsplash.com/photo-1493857671505-72967e2e2760?auto=format&fit=crop&w=700&q=85" alt="咖啡廳座位">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=700&q=85" alt="咖啡廳空間">
+      <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=700&q=85" alt="咖啡廳室內">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=85" alt="咖啡與午後">
+    </div>
+
+  </div>
+</section>
+
+<!-- RESERVATION -->
+
+<section class="section reservation" id="reservation">
+  <div class="container center">
+
+    <div class="eyebrow">MAKE A RESERVATION</div>
+
+    <h2 class="section-title">預約一段美好的時光。</h2>
+
+    <p class="section-desc">
+      填寫以下資料，讓我們為你準備舒適的座位。
+    </p>
+
+    <form class="booking-form" id="bookingForm">
+
+      <div class="field">
+        <label for="guestName">姓名 NAME *</label>
+        <input id="guestName" required placeholder="請輸入姓名">
+      </div>
+
+      <div class="field">
+        <label for="guestPhone">電話 PHONE *</label>
+        <input id="guestPhone" type="tel" required placeholder="請輸入聯絡電話">
+      </div>
+
+      <div class="field">
+        <label for="bookingDate">日期 DATE *</label>
+        <input id="bookingDate" type="date" required>
+      </div>
+
+      <div class="field">
+        <label for="bookingTime">時間 TIME *</label>
+        <select id="bookingTime" required>
+          <option value="">請選擇時間</option>
+          <option>11:00</option>
+          <option>12:00</option>
+          <option>13:00</option>
+          <option>14:00</option>
+          <option>15:00</option>
+          <option>16:00</option>
+          <option>17:00</option>
+          <option>18:00</option>
+          <option>19:00</option>
+        </select>
+      </div>
+
+      <div class="field full">
+        <label for="guestCount">用餐人數 GUESTS *</label>
+        <select id="guestCount" required>
+          <option value="">請選擇人數</option>
+          <option>1 位</option>
+          <option>2 位</option>
+          <option>3 位</option>
+          <option>4 位</option>
+          <option>5 位</option>
+          <option>6 位</option>
+          <option>7 位以上</option>
+        </select>
+      </div>
+
+      <div class="field full">
+        <label for="guestNote">備註 NOTE</label>
+        <textarea id="guestNote" placeholder="特殊需求或其他備註（選填）"></textarea>
+      </div>
+
+      <button type="submit" class="btn">
+        送出訂位需求　→
+      </button>
+
+    </form>
+
+    <p class="booking-note">
+      送出後將開啟電子郵件草稿，請再按下寄送。<br>
+      訂位需求需經店家回覆，才算完成確認。
+    </p>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact-strip">
+  <div class="container contact-grid">
+
+    <div class="contact-item">
+      <strong>營業時間</strong>
+      <span>每日 11:00 – 20:00</span>
+    </div>
+
+    <div class="contact-item">
+      <strong>店家地址</strong>
+      <span>台北市信義區信義路101號</span>
+    </div>
+
+    <div class="contact-item">
+      <strong>聯絡電話</strong>
+      <span><a href="tel:0226685458">02-2668-5458</a></span>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <div class="logo">
+          SUNLIGHT
+          <small>COFFEE & DESSERT</small>
+        </div>
+
+        <p>A Little Moment of Sunshine.</p>
+        <p>一杯咖啡的時間，讓生活慢下來。</p>
+      </div>
+
+      <div>
+        <h3>探索網站</h3>
+        <p><a href="#about">關於我們</a></p>
+        <p><a href="#menu">精選菜單</a></p>
+        <p><a href="#beans">咖啡豆故事</a></p>
+        <p><a href="#ingredients">食材理念</a></p>
+        <p><a href="#gallery">空間環境</a></p>
+      </div>
+
+      <div>
+        <h3>聯絡資訊</h3>
+        <p>地址：台北市信義區信義路101號</p>
+        <p>電話：02-2668-5458</p>
+        <p>營業時間：11:00–20:00</p>
+        <p>Email：djmonsta317@gmail.com</p>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © 2026 SUNLIGHT COFFEE & DESSERT. All Rights Reserved.
+    </div>
+
+  </div>
+</footer>
+
+<script>
+
+// 手機版選單
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+  });
+});
+
+// 菜單分類篩選
+const filters = document.querySelectorAll(".filter");
+const cards = document.querySelectorAll(".menu-card");
+
+filters.forEach(button => {
+  button.addEventListener("click", () => {
+
+    filters.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+
+    const category = button.dataset.filter;
+
+    cards.forEach(card => {
+      card.style.display =
+        category === "all" || card.dataset.category === category
+          ? "block"
+          : "none";
     });
-    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.textContent = '☰';
-    }));
 
-    // 菜單分類篩選
-    document.querySelectorAll('.tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.tab').forEach(item => item.classList.remove('active'));
-        tab.classList.add('active');
-        const filter = tab.dataset.filter;
-        document.querySelectorAll('.menu-card').forEach(card => {
-          const shouldShow = filter === 'all' || card.dataset.category === filter;
-          card.hidden = !shouldShow;
-          if (shouldShow) {
-            card.classList.remove('visible');
-            requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add('visible')));
-          }
-        });
-      });
-    });
+  });
+});
 
-    // 訂位日期不可早於今天
-    const dateInput = document.getElementById('date');
-    const now = new Date();
-    dateInput.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+// 區塊滑入動畫
+const observer = new IntersectionObserver(entries => {
 
-    // 訂位申請：開啟 Gmail 草稿，仍需使用者按下寄出
-    document.getElementById('bookingForm').addEventListener('submit', function(event) {
-      event.preventDefault();
-      if (!this.reportValidity()) return;
-      const data = new FormData(this);
-      const subject = 'SUNLIGHT 日光咖啡｜訂位申請';
-      const body = [
-        'SUNLIGHT 日光咖啡－訂位申請', '',
-        '姓名：' + data.get('name'),
-        '電話：' + data.get('phone'),
-        '日期：' + data.get('date'),
-        '時間：' + data.get('time'),
-        '人數：' + data.get('people'),
-        '電子郵件：' + (data.get('email') || '未提供'),
-        '其他需求：' + (data.get('message') || '無'), '',
-        '此封郵件由 SUNLIGHT 網站訂位表單建立。'
-      ].join('\\n');
-      const gmailURL = 'https://mail.google.com/mail/?view=cm&fs=1'
-        + '&to=' + encodeURIComponent('djmonsta317@gmail.com')
-        + '&su=' + encodeURIComponent(subject)
-        + '&body=' + encodeURIComponent(body);
-      const opened = window.open(gmailURL, '_blank', 'noopener');
-      if (!opened) window.location.href = gmailURL;
-    });
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
 
-    // 滾動顯示動畫與回到頂部按鈕
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach((item, index) => {
-      item.style.setProperty('--reveal-delay', (index % 3) * 110 + 'ms');
-      revealObserver.observe(item);
-    });
-    const backTop = document.getElementById('backTop');
-    window.addEventListener('scroll', () => backTop.classList.toggle('show', window.scrollY > 500), { passive: true });
-    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+}, { threshold:0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+// 訂位日期不可選擇過去日期
+const dateInput = document.getElementById("bookingDate");
+
+const now = new Date();
+
+const localDate = new Date(
+  now.getTime() - now.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+dateInput.min = localDate;
+
+// 訂位表單
+document.getElementById("bookingForm").addEventListener("submit", event => {
+
+  event.preventDefault();
+
+  const name = document.getElementById("guestName").value;
+  const phone = document.getElementById("guestPhone").value;
+  const date = document.getElementById("bookingDate").value;
+  const time = document.getElementById("bookingTime").value;
+  const guests = document.getElementById("guestCount").value;
+  const note = document.getElementById("guestNote").value;
+
+  const email = "djmonsta317@gmail.com";
+
+  const subject = encodeURIComponent("SUNLIGHT 網站訂位需求");
+
+  const body = encodeURIComponent(
+    "SUNLIGHT 訂位需求\n\n" +
+    "姓名：" + name + "\n" +
+    "電話：" + phone + "\n" +
+    "日期：" + date + "\n" +
+    "時間：" + time + "\n" +
+    "人數：" + guests + "\n" +
+    "備註：" + note + "\n\n" +
+    "此為訂位申請，請店家回覆確認。"
+  );
+
+  window.location.href =
+    "mailto:" + email + "?subject=" + subject + "&body=" + body;
+
+});
+
+</script>
+
 </body>
 </html>
