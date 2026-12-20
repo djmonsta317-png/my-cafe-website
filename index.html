@@ -1269,8 +1269,7 @@ document.getElementById("bookingForm").addEventListener("submit", event => {
   );
 
   window.location.href =
-    "mailto:" + email + "?subject=" + subject + "&body=" + body;
-
+    "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(email) + "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 });
 
 </script>
